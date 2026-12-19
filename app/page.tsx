@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
 import Link from "next/link";
+import { Suspense } from "react";
 import {
   ArrowRight,
   Bell,
@@ -99,27 +101,6 @@ function CourseMark({ type }: { type: (typeof courses)[number]["mark"] }) {
   );
 }
 
-function ProfileAvatar() {
-  return (
-    <span
-      role="img"
-      aria-label="Your profile"
-      className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#f2ddd0]"
-    >
-      <svg aria-hidden="true" viewBox="0 0 40 40" className="size-full">
-        <path d="M3 40c1-8 7-12 17-12s16 4 17 12" fill="#28313b" />
-        <path d="M13 25h14v9H13z" fill="#d9a47f" />
-        <ellipse cx="20" cy="18" rx="10" ry="12" fill="#e7b996" />
-        <path
-          d="M10 19c-2-9 2-16 10-16 8 0 12 6 10 16l-2-7c-5 0-9-2-12-5-1 4-3 6-6 7Z"
-          fill="#49352d"
-        />
-        <path d="M15 19h2m6 0h2" stroke="#49352d" strokeLinecap="round" />
-      </svg>
-    </span>
-  );
-}
-
 export default function Home() {
   return (
     <main className="homepage-shell min-h-screen px-3 sm:px-6">
@@ -135,7 +116,43 @@ export default function Home() {
               >
                 <Bell className="size-5" strokeWidth={1.8} aria-hidden />
               </button>
-              <ProfileAvatar />
+              <Suspense
+                fallback={
+                  <span className="size-10 shrink-0 rounded-full bg-[#f1e5dc]" />
+                }
+              >
+                <Show
+                  when="signed-out"
+                  fallback={
+                    <UserButton
+                      appearance={{
+                        elements: {
+                          avatarBox: "size-10",
+                        },
+                      }}
+                    />
+                  }
+                >
+                  <div className="flex items-center gap-2">
+                    <SignInButton mode="modal">
+                      <button
+                        type="button"
+                        className="h-10 rounded-md border border-[#eee5df] bg-white px-3 text-[13px] font-medium text-[#111111] transition-colors hover:border-primary-300 hover:text-primary-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+                      >
+                        Sign in
+                      </button>
+                    </SignInButton>
+                    <SignUpButton mode="modal">
+                      <button
+                        type="button"
+                        className="h-10 rounded-md bg-primary-600 px-3 text-[13px] font-medium text-white transition-colors hover:bg-primary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+                      >
+                        Sign up
+                      </button>
+                    </SignUpButton>
+                  </div>
+                </Show>
+              </Suspense>
             </div>
           </div>
         </header>

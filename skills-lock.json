@@ -102,6 +102,12 @@
       "sourceType": "github",
       "skillPath": "skills/shape-your-agent/SKILL.md",
       "computedHash": "4e3b316bb57c939a6f298cef2dc65d2d0b196947ddfd32145a77b8adf84fc193"
+    },
+    "tailwind-design-system": {
+      "source": "wshobson/agents",
+      "sourceType": "github",
+      "skillPath": "plugins/frontend-mobile-development/skills/tailwind-design-system/SKILL.md",
+      "computedHash": "9e60f9fad6a645b173f076102b76f67d2dc4a1c0867e26c4bff9b9c7dd7f99cd"
     }
   }
 }
